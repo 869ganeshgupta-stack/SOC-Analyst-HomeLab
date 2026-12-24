@@ -1,0 +1,13 @@
+``` Practice data: soc_siem_practice_logs.csv (synthetic). Time range: All time. ```
+``` Run ONE query at a time. ```
+
+``` Query 1: Data audit ```
+index=* | stats count by index, sourcetype, source
+
+``` Query 2: View all events and fields ```
+index=main source="soc_siem_practice_logs.csv" | table *
+
+``` Query 3: Failed and successful logins by IP and user ```
+index=main source="soc_siem_practice_logs.csv"
+| stats count(eval(EventID=4625)) as failed, count(eval(EventID=4624)) as success, earliest(TimeCreated) as first_seen, latest(TimeCreated) as last_seen by IpAddress, TargetUserName
+| sort - failed
